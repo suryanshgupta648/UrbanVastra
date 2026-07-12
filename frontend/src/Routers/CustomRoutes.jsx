@@ -9,14 +9,16 @@ import CartPage from "../pages/CartPage.jsx";
 import CheckoutPage from "../pages/CheckoutPage.jsx";
 import OrderPage from "../pages/OrderPage.jsx";
 import OrderDetails from "../components/CheckoutPageComponents/OrderDetails.jsx";
+import ProfilePage from "../pages/ProfilePage.jsx";
+import PaymentSuccess from "../pages/PaymentSuccess.jsx";
 
 const CustomRoutes = () => {
   return (
-    <div>
-        
+    <div className="flex flex-col min-h-screen">
       <div>
         <Navigation />
       </div>
+      <main className="flex-grow">
       <Routes>
         <Route path="/" element={<HomePage />} />
 
@@ -31,10 +33,15 @@ const CustomRoutes = () => {
 
         <Route path="/checkout" element={<CheckoutPage />} />
 
-        <Route path="/account/orders" element={<OrderPage />} />
-
+        <Route path="/account/order" element={<OrderPage/>}/>
+        <Route path="/account/profile" element={<ProfilePage/>}/>
         <Route path="/account/order/:orderId" element={<OrderDetails />} />
+        
+        <Route path="/payment/:orderId" element={<PaymentSuccess />} />
+
+        <Route path="/products/search" element={<ProductPage />} />
       </Routes>
+      </main>
       <div>
         <Footer />
       </div>

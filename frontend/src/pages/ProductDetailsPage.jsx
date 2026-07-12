@@ -5,6 +5,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { kurta } from "../assets/Kurta/kurta"
 import ProductCard from "../components/productPageComponents/ProductCard";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const product = {
     name: "Basic Tee 6-Pack",
@@ -110,7 +111,9 @@ export default function ProductDetailsPage() {
       const navigate = useNavigate();
 
     const handleAddToCart=()=>{
-        navigate("/cart");
+        toast.success("Item added to cart successfully!");
+        // We can choose to navigate or stay. Since we have a toast, staying is a good UX!
+        // navigate("/cart");
     };
     return (
         <div className="bg-white ">
@@ -335,18 +338,18 @@ export default function ProductDetailsPage() {
 
                 {/* Rating and reviews */}
                 
-<section className="pt-10 px-4 sm:px-6 md:px-10 lg:px-20">
-    <h1 className="font-semibold text-2xl pb-6 text-center">
-        Rating and Reviews
+<section className="pt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <h1 className="font-semibold text-2xl pb-8 text-gray-900">
+        Customer Reviews & Ratings
     </h1>
 
-    <div className="border border-gray-200 rounded-xl  bg-gray-100 p-16 m-3">
+    <div className="border border-gray-100 rounded-2xl bg-white shadow-sm p-8 lg:p-12 mb-10">
         
         {/* MAIN 2 COLUMN WRAPPER */}
-        <Grid container spacing={50} >
+        <Grid container spacing={8} >
 
             {/* LEFT SIDE - REVIEWS */}
-            <Grid item xs={12} md={9}>
+            <Grid item xs={12} md={8}>
                 <div className="space-y-4 mt-3">
                     {[1, 2, 3].map((_, index) => (
                         <ProductReview key={index} />
@@ -355,7 +358,7 @@ export default function ProductDetailsPage() {
             </Grid>
 
             {/* RIGHT SIDE - RATING */}
-            <Grid item xs={12} md={3} >
+            <Grid item xs={12} md={4} >
                 
                 {/* HEADER */}
                 <div className="mb-6">

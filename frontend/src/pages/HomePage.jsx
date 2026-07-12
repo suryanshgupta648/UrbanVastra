@@ -13,12 +13,11 @@ const HomePage = () => {
       </div>
 
       {/* item caraousel section  */}
-      <div className="space-y-10 py-20  flex flex-col  justify-center px-5 lg:px-10 "> 
+      <div className="space-y-12 py-12 max-w-[1600px] w-full mx-auto flex flex-col justify-center px-4 sm:px-6 lg:px-8 xl:px-12"> 
         <ItemCaraousel1 data={MenKurta} sectionName={"Men's Kurta"} />
         <ItemCaraousel1 data={mensShoes} sectionName={"Men's Shoes"} />
-        <ItemCaraousel1 data={MenKurta} sectionName={"Men's Kurta"} />
-        <ItemCaraousel1 data={MenKurta} sectionName={"Men's Kurta"} />
-
+        <ItemCaraousel1 data={MenKurta} sectionName={"Women's Saree"} />
+        <ItemCaraousel1 data={MenKurta} sectionName={"Women's Dress"} />
       </div>
   </>
   );

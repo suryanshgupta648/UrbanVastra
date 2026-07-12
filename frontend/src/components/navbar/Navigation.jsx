@@ -1,11 +1,27 @@
-import { Fragment, useEffect, useState } from "react";
-import { Dialog, Popover, Tab, Transition } from "@headlessui/react";
+import { Fragment, useState, useEffect } from "react";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogPanel,
+  Popover,
+  PopoverButton,
+  PopoverGroup,
+  PopoverPanel,
+  Tab,
+  TabGroup,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Transition,
+} from "@headlessui/react";
 import NavigationData from "./NavigationData.js";
 import {
   Bars3Icon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
   XMarkIcon,
+  MoonIcon,
+  SunIcon,
 } from "@heroicons/react/24/outline";
 
 import { Avatar, Button, Menu, MenuItem } from "@mui/material";
@@ -13,6 +29,7 @@ import { deepPurple } from "@mui/material/colors";
 
 import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
+import AuthModal from "../Auth/AuthModal";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -20,7 +37,6 @@ function classNames(...classes) {
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-
 
   const [openAuthModal, setOpenAuthModal] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
@@ -371,33 +387,47 @@ export default function Navigation() {
 
               <div className="ml-auto flex items-center">
                 <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:space-x-6">
-                  <div>
-                    <Avatar
-                      className="text-white"
-                      onClick={handleUserClick}
-                      sx={{
-                        bgcolor: deepPurple[500],
-                        color: "white",
-                        cursor: "pointer",
-                      }}
-                    >
-                      R
-                    </Avatar>
+                  {jwt ? (
+                    <div>
+                      <Avatar
+                        className="text-white"
+                        onClick={handleUserClick}
+                        sx={{
+                          bgcolor: deepPurple[500],
+                          color: "white",
+                          cursor: "pointer",
+                        }}
+                      >
+                        R
+                      </Avatar>
 
-                    <Menu
-                      id="basic-menu"
-                      anchorEl={anchorEl}
-                      open={openUserMenu}
-                      onClose={handleCloseUserMenu}
-                    >
-                      <MenuItem onClick={()=>navigate("/account/orders")}>
-                      
-                        My Orders
-                      </MenuItem>
+                      <Menu
+                        id="basic-menu"
+                        anchorEl={anchorEl}
+                        open={openUserMenu}
+                        onClose={handleCloseUserMenu}
+                      >
+                        <MenuItem onClick={() => { handleCloseUserMenu(); navigate("/account/profile"); }}>
+                          My Profile
+                        </MenuItem>
 
-                      <MenuItem>Logout</MenuItem>
-                    </Menu>
-                  </div>
+                        <MenuItem onClick={()=> { handleCloseUserMenu(); navigate("/account/orders"); }}>
+                          My Orders
+                        </MenuItem>
+
+                        <MenuItem onClick={() => { handleCloseUserMenu(); localStorage.removeItem("jwt"); window.location.reload(); }}>
+                          Logout
+                        </MenuItem>
+                      </Menu>
+                    </div>
+                  ) : (
+                    <Button 
+                      onClick={handleOpen} 
+                      className="text-sm font-medium text-gray-700 hover:text-gray-800"
+                    >
+                      Sign In
+                    </Button>
+                  )}
                 </div>
 
                 {/* Search */}
@@ -440,6 +470,8 @@ export default function Navigation() {
           </div>
         </nav>
       </header>
+      
+      <AuthModal open={openAuthModal} handleClose={handleClose} />
     </div>
   );
 }

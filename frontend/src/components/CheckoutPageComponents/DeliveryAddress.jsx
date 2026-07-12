@@ -3,10 +3,11 @@ import Grid from '@mui/material/Grid'
 import Button from '@mui/material/Button'
 import TextField from '@mui/material/TextField'
 import { Box } from '@mui/material'
-import { Textarea } from '@headlessui/react'
+import { useNavigate } from 'react-router-dom'
 import AddressCard from './AddressCard.jsx'
 
 const DeliveryAddress = () => {
+    const navigate = useNavigate();
 
     const handleSubmit =(e)=>{
         e.preventDefault();
@@ -21,11 +22,10 @@ const DeliveryAddress = () => {
             zip:data.get("zip"),
             state:data.get("state"),
             phoneNumber:data.get("phoneNumber")
-
         }
         
         console.log("address",address);
-
+        navigate('/checkout?step=3');
     }
     return (
         <div>
@@ -36,6 +36,7 @@ const DeliveryAddress = () => {
                             <AddressCard/>
 
                         <Button variant="contained" color="primary" size='large'
+                            onClick={() => navigate('/checkout?step=3')}
                             sx={{
                                 bgcolor: "success.main",
                                 "&:hover": {

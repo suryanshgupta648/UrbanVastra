@@ -38,13 +38,15 @@
 /* Proper spacing from cards */
 
 .mensKurtaSwiper .swiper-button-prev {
-  left: -8px;
+  left: 0px;
   margin: auto;
+  z-index: 50;
 }
 
 .mensKurtaSwiper .swiper-button-next {
-  right: -8px;
+  right: 0px;
   margin: auto;
+  z-index: 50;
 }
 
 /* Hover */
@@ -74,11 +76,11 @@
   }
 
   .mensKurtaSwiper .swiper-button-prev {
-    left: -2px;
+    left: 2px;
   }
 
   .mensKurtaSwiper .swiper-button-next {
-    right: -2px;
+    right: 2px;
   }
 }
 
